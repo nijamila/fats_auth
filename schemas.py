@@ -1,29 +1,22 @@
 from pydantic import BaseModel
-from typing import Optional
-from decimal import Decimal
 
-class BookCreate(BaseModel):
-    title: str
-    author: str
-    desc: Optional[str] = None
-    price: Decimal
-    color: Optional[str] = None
+class UserCreate(BaseModel):
+    phone: str
+    password: str
 
-class BookResponse(BookCreate):
+class UserOut(BaseModel):
     id: int
+    phone: str
+    is_active: bool
 
     class Config:
-        from_attributes = True
+        orm_mode = True
 
-class BookResponseMessage(BaseModel):
-    msg: str
-    book: BookResponse
-    status: int
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+    refresh_token: str
 
-class BookUpdate(BaseModel):
-    title: Optional[str] = None
-    author: Optional[str] = None
-    desc: Optional[str] = None
-    price: Optional[Decimal] = None
-
-
+class ResetPassword(BaseModel):
+    phone: str
+    new_password: str

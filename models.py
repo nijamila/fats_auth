@@ -1,12 +1,12 @@
-from sqlalchemy import Column, Integer, String, Text, Numeric
-from database import Base
+from sqlalchemy import Column, String, Boolean, Integer
+from sqlalchemy.ext.declarative import declarative_base
 
-class Book(Base):
-    __tablename__ = "books"
+Base = declarative_base()
+
+class User(Base):
+    __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
-    title = Column(String, nullable=False)
-    author = Column(String, nullable=False)
-    desc = Column(Text)
-    price = Column(Numeric)
-    color = Column(String)
+    phone = Column(String, unique=True, index=True, nullable=False)
+    hashed_password = Column(String, nullable=False)
+    is_active = Column(Boolean, default=True)
